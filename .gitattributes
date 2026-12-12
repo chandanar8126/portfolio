@@ -1,0 +1,9 @@
+# Handle line endings automatically for cross-platform collaboration
+* text=auto eol=lf
+
+# Images / binaries
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.pdf binary
