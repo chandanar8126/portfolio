@@ -7,7 +7,7 @@ Full-stack + AI/ML portfolio for **Chandana R** (Bengaluru). React (Vite + Tailw
 ```text
 portfolio/
 ├── frontend/            # React + Vite + Tailwind site
-│   ├── public/          # Static files served as-is (favicon, Hero_Image.png, Resume.pdf)
+│   ├── public/          # Static files served as-is (favicon, Hero_Image.png, Chandana_R.pdf)
 │   └── src/
 │       ├── assets/      # Bundled images/video imported by components
 │       ├── components/  # Page sections (Hero, About, Projects, Contact, …)
@@ -102,6 +102,6 @@ ignored there, which is expected.
 ## Notes for maintainers
 
 - `frontend/dist/` and `node_modules/` are build artifacts — never commit them.
-- Resume canonical path is `/Resume.pdf` (`frontend/public/Resume.pdf`). Do not add per-person duplicates under `src/assets/`.
+- Resume canonical path is `/Chandana_R.pdf` (`frontend/public/Chandana_R.pdf`). Do not add per-person duplicates under `src/assets/`.
 - Images: imports in `src/assets/` get hashed by Vite; files in `public/` are served verbatim. Don't keep the same file in both.
 - Backend serves the built frontend only if `frontend/dist/index.html` exists; otherwise it runs API-only (dev) and returns JSON 404s for unknown `/api/*` routes.

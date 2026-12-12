@@ -7,6 +7,9 @@ import heroVideo from '../assets/chandana.mp4';
 const Hero = () => {
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  // Autoplay with sound is blocked by browsers, so start muted and let the
+  // visitor unmute with the sound toggle.
+  const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
     AOS.init({
@@ -28,6 +31,15 @@ const Hero = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const toggleSound = (e) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+  };
+
   const toggleVideo = (e) => {
     e.stopPropagation();
     if (videoRef.current) {
@@ -48,7 +60,7 @@ const Hero = () => {
         ref={videoRef}
         autoPlay
         loop
-        muted
+        muted={isMuted}
         playsInline
         poster="/Hero_Image.png"
         className="relative z-0 h-[40svh] min-h-[240px] max-h-[400px] w-full object-cover object-left md:absolute md:inset-0 md:h-full md:max-h-none"
@@ -179,28 +191,51 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Play Reel — lives inside the same content column now, not floating alone */}
-          <button
-            onClick={toggleVideo}
+          {/* Video controls — play/pause + sound toggle */}
+          <div
             data-aos="fade-up"
             data-aos-delay="550"
-            className="group mt-5 flex items-center justify-center gap-2 text-yellow-400/70 transition-colors hover:text-yellow-400"
+            className="mt-5 flex items-center justify-center gap-4"
           >
-            <span className="w-8 h-8 rounded-full border border-yellow-400/30 flex items-center justify-center group-hover:border-yellow-400 group-hover:bg-yellow-400/10 transition-all">
-              {!isPlaying ? (
-                <svg className="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
+            <button
+              onClick={toggleVideo}
+              className="group flex items-center justify-center gap-2 text-yellow-400/70 transition-colors hover:text-yellow-400"
+            >
+              <span className="w-8 h-8 rounded-full border border-yellow-400/30 flex items-center justify-center group-hover:border-yellow-400 group-hover:bg-yellow-400/10 transition-all">
+                {!isPlaying ? (
+                  <svg className="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                ) : (
+                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                  </svg>
+                )}
+              </span>
+              <span className="text-[10px] font-bold tracking-widest uppercase">
+                {!isPlaying ? "Play Reel" : "Pause"}
+              </span>
+            </button>
+
+            <span className="h-4 w-px bg-white/15" aria-hidden="true" />
+
+            <button
+              onClick={toggleSound}
+              aria-label={isMuted ? "Unmute video" : "Mute video"}
+              title={isMuted ? "Unmute video" : "Mute video"}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-yellow-400/30 text-yellow-400/70 transition-all hover:border-yellow-400 hover:bg-yellow-400/10 hover:text-yellow-400"
+            >
+              {isMuted ? (
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
                 </svg>
               ) : (
-                <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
                 </svg>
               )}
-            </span>
-            <span className="text-[10px] font-bold tracking-widest uppercase">
-              {!isPlaying ? "Play Reel" : "Pause"}
-            </span>
-          </button>
+            </button>
+          </div>
         </div>
       </div>
 

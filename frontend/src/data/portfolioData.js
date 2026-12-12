@@ -22,7 +22,7 @@ export const personalInfo = {
   },
   summary:
     "Final-year Computer Science Engineering student (CGPA: 9.48/10) with hands-on experience across full-stack web development and applied Machine Learning/NLP. Built and fine-tuned transformer models (T5, FLAN-T5) for text simplification, built real-time computer vision systems with YOLOv8 and DeepFace, and integrated LLM APIs (Groq, Gemini) into full-stack products using React, Node.js, and Flask.",
-  resumeUrl: "/Resume.pdf",
+  resumeUrl: "/Chandana_R.pdf",
 };
 
 export const socialLinks = {
@@ -42,7 +42,7 @@ export const heroContent = {
     text: "Contact Me",
     href: "mailto:chandanar8126@gmail.com?subject=Hiring Inquiry – Portfolio&body=Hello Chandana,%0D%0A%0D%0AI came across your portfolio and would like to discuss an opportunity with you.%0D%0A%0D%0ALooking forward to hearing from you.%0D%0ABest Regards,",
   },
-  ctaResume: { text: "Download Resume", href: "/Resume.pdf" },
+  ctaResume: { text: "Download Resume", href: "/Chandana_R.pdf" },
 };
 
 export const aboutContent = {
