@@ -4,12 +4,14 @@ import { emailjsConfig, personalInfo } from '../data/portfolioData';
 const Contact = () => {
     const formRef = useRef(null);
     const [status, setStatus] = useState('idle');
+    const [draftLink, setDraftLink] = useState('');
 
     const handleSubmit = async (event) => {
         event.preventDefault();
         if (status === 'sending') return;
 
         setStatus('sending');
+        setDraftLink('');
         const form = formRef.current;
         const firstName = form.querySelector('#firstName')?.value || '';
         const email = form.querySelector('#email')?.value || '';
@@ -29,11 +31,28 @@ const Contact = () => {
             emailjsConfig.publicKey !== 'YOUR_EMAILJS_PUBLIC_KEY';
 
         if (!isConfigured) {
-            const mailtoLink = `mailto:${personalInfo.emails.primary}?subject=Portfolio Contact from ${firstName}&body=${encodeURIComponent(`From: ${firstName}\nEmail: ${email}\n\n${message}`)}`;
-            window.open(mailtoLink, '_blank');
+            const to = personalInfo.emails.primary;
+            const subject = `Portfolio contact from ${firstName.trim()}`;
+            const body = `From: ${firstName.trim()}\r\nEmail: ${email.trim()}\r\n\r\n${message}`;
+
+            // Open the visitor's Gmail compose window, pre-addressed and pre-filled.
+            // (A plain window.open('mailto:...') is often blocked or does nothing when
+            // no desktop mail client is configured.)
+            const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const mailtoLink = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            setDraftLink(gmailLink);
+            const composeWindow = window.open(gmailLink, '_blank');
+            if (composeWindow) {
+                composeWindow.opener = null;
+            } else {
+                // Popup blocked: fall back to the default mail client in the same tab.
+                window.location.href = mailtoLink;
+            }
+
             setStatus('success');
             form.reset();
-            setTimeout(() => setStatus('idle'), 3000);
+            setTimeout(() => setStatus('idle'), 5000);
             return;
         }
 
@@ -82,7 +101,16 @@ const Contact = () => {
                     </label>
                     <div className="mt-6 flex items-center justify-between gap-4">
                         <span className={`text-xs ${status === 'error' ? 'text-red-400' : status === 'success' ? 'text-emerald-400' : 'text-white/30'}`}>
-                            {status === 'error' ? 'Please complete all fields.' : status === 'success' ? 'Your email draft is ready.' : 'Usually replies within 1-2 days.'}
+                            {status === 'error' ? 'Please complete all fields.' : status === 'success' ? (
+                                <>
+                                    Your email draft is ready.{' '}
+                                    {draftLink && (
+                                        <a href={draftLink} target="_blank" rel="noreferrer" className="underline hover:text-emerald-300">
+                                            Open it
+                                        </a>
+                                    )}
+                                </>
+                            ) : 'Usually replies within 1-2 days.'}
                         </span>
                         <button type="submit" disabled={status === 'sending'} className={`shrink-0 rounded-lg px-5 py-3 text-sm font-bold transition-colors ${status === 'success' ? 'bg-emerald-500 text-black' : status === 'error' ? 'bg-red-500 text-white' : 'bg-yellow-400 text-black hover:bg-yellow-300'} disabled:cursor-not-allowed disabled:opacity-50`}>
                             {buttonLabel}
